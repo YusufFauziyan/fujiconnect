@@ -1,0 +1,7 @@
+services:
+  web:
+    build: .
+    container_name: fujiconnect-web
+    restart: unless-stopped
+    ports:
+      - "3017:80"
