@@ -1,0 +1,8 @@
+{
+	"extends": "$app/tsconfig",
+	"compilerOptions": {
+		"strict": true,
+		"types": ["$app/types", "node", "web-bluetooth"]
+	},
+	"include": ["src", "bridge", "vite.config.ts", "prettier.config.js", "eslint.config.js"]
+}

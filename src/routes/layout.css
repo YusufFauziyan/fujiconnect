@@ -1,0 +1,467 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn-svelte/tailwind.css';
+@import '@fontsource-variable/geist';
+@import '@fontsource-variable/geist-mono';
+@import '@fontsource-variable/playfair-display';
+
+@custom-variant dark (&:is(.dark *));
+@plugin '@tailwindcss/typography';
+
+/* Light is the default theme; .dark (set by mode-watcher, persisted in localStorage) switches palettes. */
+:root {
+	--background: #f6f7f9;
+	--foreground: #12161c;
+	--card: #ffffff;
+	--card-foreground: #12161c;
+	--popover: #ffffff;
+	--popover-foreground: #12161c;
+	--elevated: #eef1f5;
+	--primary: #2f6fd6;
+	--primary-foreground: #ffffff;
+	--primary-soft: color-mix(in oklab, #2f6fd6 10%, transparent);
+	--secondary: #eef1f5;
+	--secondary-foreground: #12161c;
+	--muted: #eef1f5;
+	--muted-foreground: #5b6472;
+	--accent: #eef1f5;
+	--accent-foreground: #12161c;
+	--destructive: #d14343;
+	--success: #1f9d6a;
+	--warning: #b7791f;
+	--border: rgb(18 22 28 / 9%);
+	--input: rgb(18 22 28 / 14%);
+	--ring: #2f6fd6;
+	--chart-1: #2f6fd6;
+	--chart-2: #1f9d6a;
+	--chart-3: #b7791f;
+	--chart-4: #5b6472;
+	--chart-5: #d14343;
+	--radius: 0.75rem;
+	--sidebar: #ffffff;
+	--sidebar-foreground: #12161c;
+	--sidebar-primary: #2f6fd6;
+	--sidebar-primary-foreground: #ffffff;
+	--sidebar-accent: #eef1f5;
+	--sidebar-accent-foreground: #12161c;
+	--sidebar-border: rgb(18 22 28 / 9%);
+	--sidebar-ring: #2f6fd6;
+}
+
+.dark {
+	color-scheme: dark;
+	--background: #101318;
+	--foreground: #f5f7fa;
+	--card: #181d25;
+	--card-foreground: #f5f7fa;
+	--popover: #222a35;
+	--popover-foreground: #f5f7fa;
+	--elevated: #222a35;
+	--primary: #75a9f7;
+	--primary-foreground: #0b1220;
+	--primary-soft: color-mix(in oklab, #75a9f7 14%, transparent);
+	--secondary: #222a35;
+	--secondary-foreground: #f5f7fa;
+	--muted: #1d232c;
+	--muted-foreground: #a5afbe;
+	--accent: #222a35;
+	--accent-foreground: #f5f7fa;
+	--destructive: #ed7474;
+	--success: #50c995;
+	--warning: #eab866;
+	--border: rgb(255 255 255 / 8%);
+	--input: rgb(255 255 255 / 12%);
+	--ring: #75a9f7;
+	--chart-1: #75a9f7;
+	--chart-2: #50c995;
+	--chart-3: #eab866;
+	--chart-4: #a5afbe;
+	--chart-5: #ed7474;
+	--radius: 0.75rem;
+	--sidebar: #13171d;
+	--sidebar-foreground: #f5f7fa;
+	--sidebar-primary: #75a9f7;
+	--sidebar-primary-foreground: #0b1220;
+	--sidebar-accent: #222a35;
+	--sidebar-accent-foreground: #f5f7fa;
+	--sidebar-border: rgb(255 255 255 / 8%);
+	--sidebar-ring: #75a9f7;
+}
+
+@theme inline {
+	--font-sans: 'Geist Variable', sans-serif;
+	--font-mono: 'Geist Mono Variable', ui-monospace, monospace;
+	--font-display: 'Playfair Display Variable', Georgia, serif;
+	--color-elevated: var(--elevated);
+	--color-primary-soft: var(--primary-soft);
+	--color-success: var(--success);
+	--color-warning: var(--warning);
+	--color-sidebar-ring: var(--sidebar-ring);
+	--color-sidebar-border: var(--sidebar-border);
+	--color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+	--color-sidebar-accent: var(--sidebar-accent);
+	--color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+	--color-sidebar-primary: var(--sidebar-primary);
+	--color-sidebar-foreground: var(--sidebar-foreground);
+	--color-sidebar: var(--sidebar);
+	--color-chart-5: var(--chart-5);
+	--color-chart-4: var(--chart-4);
+	--color-chart-3: var(--chart-3);
+	--color-chart-2: var(--chart-2);
+	--color-chart-1: var(--chart-1);
+	--color-ring: var(--ring);
+	--color-input: var(--input);
+	--color-border: var(--border);
+	--color-destructive: var(--destructive);
+	--color-accent-foreground: var(--accent-foreground);
+	--color-accent: var(--accent);
+	--color-muted-foreground: var(--muted-foreground);
+	--color-muted: var(--muted);
+	--color-secondary-foreground: var(--secondary-foreground);
+	--color-secondary: var(--secondary);
+	--color-primary-foreground: var(--primary-foreground);
+	--color-primary: var(--primary);
+	--color-popover-foreground: var(--popover-foreground);
+	--color-popover: var(--popover);
+	--color-card-foreground: var(--card-foreground);
+	--color-card: var(--card);
+	--color-foreground: var(--foreground);
+	--color-background: var(--background);
+	--radius-sm: calc(var(--radius) * 0.6);
+	--radius-md: calc(var(--radius) * 0.8);
+	--radius-lg: var(--radius);
+	--radius-xl: calc(var(--radius) * 1.4);
+	--radius-2xl: calc(var(--radius) * 1.8);
+	--radius-3xl: calc(var(--radius) * 2.2);
+	--radius-4xl: calc(var(--radius) * 2.6);
+}
+
+@layer base {
+	* {
+		@apply border-border outline-ring/50;
+	}
+	body {
+		@apply bg-background text-foreground;
+	}
+	html {
+		@apply font-sans;
+	}
+}
+
+@layer base {
+	body {
+		@apply antialiased;
+		-webkit-tap-highlight-color: transparent;
+	}
+}
+
+@utility pt-safe {
+	padding-top: env(safe-area-inset-top);
+}
+@utility pb-safe {
+	padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Soft elevation, deeper on hover (cards stay borderless-feeling on the dark surface). */
+/* iOS-style "liquid glass" surface: translucent, blurred, with a bright top edge. */
+@utility glass {
+	background: color-mix(in oklab, var(--background) 58%, transparent);
+	-webkit-backdrop-filter: blur(22px) saturate(180%);
+	backdrop-filter: blur(22px) saturate(180%);
+	border: 1px solid rgb(255 255 255 / 55%);
+	box-shadow:
+		inset 0 1px 0 rgb(255 255 255 / 70%),
+		inset 0 -1px 1px rgb(255 255 255 / 15%),
+		0 12px 32px -10px rgb(16 19 24 / 28%),
+		0 2px 6px rgb(16 19 24 / 6%);
+	:where(.dark) & {
+		background: color-mix(in oklab, var(--background) 42%, transparent);
+		border-color: rgb(255 255 255 / 12%);
+		box-shadow:
+			inset 0 1px 0 rgb(255 255 255 / 16%),
+			inset 0 -1px 1px rgb(255 255 255 / 4%),
+			0 12px 32px -10px rgb(0 0 0 / 65%);
+	}
+}
+/* The selected-tab lens that slides inside the glass bar. */
+@utility glass-lens {
+	background: color-mix(in oklab, var(--foreground) 7%, transparent);
+	box-shadow:
+		inset 0 1px 0 rgb(255 255 255 / 55%),
+		inset 0 0 0 1px color-mix(in oklab, var(--foreground) 6%, transparent);
+	:where(.dark) & {
+		background: rgb(255 255 255 / 9%);
+		box-shadow:
+			inset 0 1px 0 rgb(255 255 255 / 14%),
+			inset 0 0 0 1px rgb(255 255 255 / 6%);
+	}
+}
+
+@utility shadow-card {
+	box-shadow:
+		0 1px 2px rgb(16 19 24 / 6%),
+		0 16px 40px -20px rgb(16 19 24 / 22%);
+}
+.dark .shadow-card {
+	box-shadow:
+		0 1px 2px rgb(0 0 0 / 30%),
+		0 16px 40px -20px rgb(0 0 0 / 60%);
+}
+
+/* Document-style content (docs articles). */
+.doc-content {
+	@apply max-w-none text-[0.95rem] leading-7;
+}
+.doc-content h2 {
+	@apply mt-10 mb-3 scroll-mt-24 text-xl font-semibold tracking-tight;
+}
+.doc-content h3 {
+	@apply mt-7 mb-2 scroll-mt-24 text-base font-semibold;
+}
+.doc-content p {
+	@apply my-3 text-muted-foreground;
+}
+.doc-content ul,
+.doc-content ol {
+	@apply my-3 space-y-1.5 pl-5 text-muted-foreground;
+}
+.doc-content ul {
+	@apply list-disc;
+}
+.doc-content ol {
+	@apply list-decimal;
+}
+.doc-content a {
+	@apply text-primary underline-offset-4 hover:underline;
+}
+.doc-content strong {
+	@apply font-semibold text-foreground;
+}
+.doc-content code {
+	@apply rounded-md bg-muted px-1.5 py-0.5 font-mono text-[0.85em] text-foreground;
+}
+.doc-content pre {
+	@apply my-4 overflow-x-auto rounded-xl border border-border bg-card p-4 text-[0.82rem] leading-6;
+}
+.doc-content pre code {
+	@apply bg-transparent p-0;
+}
+.doc-content table {
+	@apply my-4 w-full text-left text-sm;
+}
+.doc-content th {
+	@apply border-b border-border py-2 pr-4 font-medium;
+}
+.doc-content td {
+	@apply border-b border-border py-2 pr-4 align-top text-muted-foreground;
+}
+.doc-content blockquote {
+	@apply my-4 rounded-xl border border-primary/20 bg-primary-soft px-4 py-1 text-foreground;
+}
+.doc-content blockquote.callout-warning {
+	@apply border-warning/30 bg-warning/10;
+}
+.doc-content blockquote p {
+	@apply text-foreground;
+}
+.callout-label {
+	@apply mb-1 block text-xs font-semibold tracking-wide uppercase;
+}
+
+/* ---------- Motion (all of it is skipped with prefers-reduced-motion) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+	html {
+		scroll-behavior: smooth;
+	}
+	/* Page entrance and staggered children. fill-mode backwards: nothing lingers afterwards. */
+	.page-enter {
+		animation: enter-up 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+	}
+	.stagger > * {
+		animation: enter-up 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+		animation-delay: calc(var(--stagger-base, 60ms) + var(--stagger-i, 0) * 60ms);
+	}
+	.stagger > :nth-child(2) {
+		--stagger-i: 1;
+	}
+	.stagger > :nth-child(3) {
+		--stagger-i: 2;
+	}
+	.stagger > :nth-child(4) {
+		--stagger-i: 3;
+	}
+	.stagger > :nth-child(5) {
+		--stagger-i: 4;
+	}
+	.stagger > :nth-child(6) {
+		--stagger-i: 5;
+	}
+	.stagger > :nth-child(n + 7) {
+		--stagger-i: 6;
+	}
+	@keyframes enter-up {
+		from {
+			opacity: 0;
+			translate: 0 0.75rem;
+		}
+	}
+	/* Hero photo settles in slowly on first load. */
+	.hero-settle {
+		animation: hero-settle 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+	}
+	@keyframes hero-settle {
+		from {
+			opacity: 0;
+			scale: 1.06;
+		}
+	}
+	.progress-bar {
+		animation: progress-grow 8s cubic-bezier(0.1, 0.8, 0.2, 1) forwards;
+	}
+	@keyframes progress-grow {
+		from {
+			width: 0;
+		}
+		to {
+			width: 90%;
+		}
+	}
+}
+
+/* Scroll reveal: the `reveal` action adds .is-visible. Hidden only when JS runs and motion is allowed. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+	[data-reveal]:not(.is-visible) {
+		opacity: 0;
+	}
+	[data-reveal].is-visible {
+		animation: reveal-up 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+		animation-delay: calc(var(--reveal-i, 0) * 90ms);
+	}
+	@keyframes reveal-up {
+		from {
+			opacity: 0;
+			translate: 0 2rem;
+		}
+	}
+}
+
+/* Route changes cross-fade with a small lift (View Transitions API; instant where unsupported).
+   The app chrome has its own names so it stays still while the page content changes. */
+/* Landing <-> app page transitions (inside the app, pages use .page-enter instead). */
+::view-transition-old(root) {
+	animation: 160ms ease-out both vt-out;
+}
+::view-transition-new(root) {
+	animation: 320ms cubic-bezier(0.2, 0.7, 0.2, 1) 60ms both vt-in;
+}
+@keyframes vt-out {
+	to {
+		opacity: 0;
+	}
+}
+@keyframes vt-in {
+	from {
+		opacity: 0;
+		translate: 0 0.5rem;
+	}
+}
+/* Theme switch: the new theme fades in over the old one, everywhere at once. */
+html.theme-vt::view-transition-old(*) {
+	display: block;
+	animation: none;
+}
+html.theme-vt::view-transition-new(*) {
+	animation: 450ms ease both theme-fade-in;
+}
+html.theme-vt::view-transition-group(*) {
+	animation-duration: 0s;
+}
+@keyframes theme-fade-in {
+	from {
+		opacity: 0;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	::view-transition-group(*),
+	::view-transition-old(*),
+	::view-transition-new(*) {
+		animation: none !important;
+	}
+}
+
+/* ---------- Scroll-linked motion (CSS scroll-driven animations; static where unsupported) ---------- */
+@supports (animation-timeline: view()) {
+	@media (prefers-reduced-motion: no-preference) {
+		/* Hero photo drifts slower than the page; the wordmark lifts and fades as you scroll away. */
+		.scroll-hero-photo {
+			animation: hero-drift linear both;
+			animation-timeline: scroll(root);
+			animation-range: 0 100vh;
+		}
+		@keyframes hero-drift {
+			to {
+				translate: 0 18%;
+				scale: 1.08;
+			}
+		}
+		.scroll-lift {
+			animation: lift-out linear both;
+			animation-timeline: scroll(root);
+			animation-range: 0 70vh;
+		}
+		@keyframes lift-out {
+			to {
+				translate: 0 -40%;
+				opacity: 0;
+			}
+		}
+		/* Background photos inside banners move against the scroll direction. */
+		.parallax {
+			scale: 1.2;
+			animation: parallax linear both;
+			animation-timeline: view();
+			animation-range: cover;
+		}
+		@keyframes parallax {
+			from {
+				translate: 0 -8%;
+			}
+			to {
+				translate: 0 8%;
+			}
+		}
+		/* Photos settle from a slight zoom while they scroll into view. */
+		.scroll-zoom {
+			animation: settle-zoom linear both;
+			animation-timeline: view();
+			animation-range: entry 0% cover 45%;
+		}
+		@keyframes settle-zoom {
+			from {
+				scale: 1.12;
+			}
+			to {
+				scale: 1;
+			}
+		}
+		/* Statement text darkens line by line as it scrolls into view. */
+		.reveal-text {
+			color: transparent;
+			background: linear-gradient(
+					to bottom,
+					var(--foreground) 35%,
+					color-mix(in oklab, var(--foreground) 25%, transparent) 65%
+				)
+				0 100% / 100% 300%;
+			background-clip: text;
+			animation: reveal-lines linear both;
+			animation-timeline: view();
+			animation-range: entry 25% cover 50%;
+		}
+		@keyframes reveal-lines {
+			to {
+				background-position: 0 0;
+			}
+		}
+	}
+}
