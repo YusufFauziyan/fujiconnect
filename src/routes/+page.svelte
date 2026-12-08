@@ -7,6 +7,7 @@
 	import Check from '@lucide/svelte/icons/check';
 	import X from '@lucide/svelte/icons/x';
 	import TriangleAlert from '@lucide/svelte/icons/triangle-alert';
+	import Smartphone from '@lucide/svelte/icons/smartphone';
 	import ProductPreview from '#lib/components/landing/ProductPreview.svelte';
 	import ThemeToggle from '#lib/components/layout/ThemeToggle.svelte';
 	import FeatureLabel, { type FeatureKind } from '#lib/components/layout/FeatureLabel.svelte';
@@ -56,6 +57,23 @@
 			label: 'Available',
 			image: 'feature-monitoring',
 			ratio: 'sm:aspect-[4/3]'
+		}
+	];
+
+	const apps: { name: string; body: string; label: FeatureKind; link: string; href: string }[] = [
+		{
+			name: 'iPhone',
+			body: 'Bluetooth shutter, Wi-Fi photo transfer and live view straight from the camera, plus an on-device editor with film-style looks. Installed by sideloading; camera features are experimental.',
+			label: 'Available',
+			link: 'Install from GitHub',
+			href: `${site.mobileUrl}#install`
+		},
+		{
+			name: 'Android',
+			body: 'In progress. The same app is being brought to Android phones.',
+			label: 'Coming Soon',
+			link: 'Follow on GitHub',
+			href: site.mobileUrl
 		}
 	];
 
@@ -153,7 +171,7 @@
 				Fuji<span class={scrolled ? 'text-primary' : ''}>Connect</span>
 			</a>
 			<div class="ml-auto hidden items-center gap-1 text-sm md:flex">
-				{#each [['#features', 'Features'], ['#compatibility', 'Compatibility']] as [href, label] (href)}
+				{#each [['#features', 'Features'], ['#apps', 'Apps'], ['#compatibility', 'Compatibility']] as [href, label] (href)}
 					<a {href} class="rounded-full px-3 py-2 opacity-80 transition-opacity hover:opacity-100">
 						{label}
 					</a>
@@ -322,6 +340,41 @@
 			>
 				Open the app <ArrowRight class="size-3.5" />
 			</a>
+		</section>
+
+		<!-- Native phone apps -->
+		<section id="apps" class="mx-auto max-w-6xl scroll-mt-6 px-5 py-16 sm:px-8">
+			<h2 use:reveal class="font-display text-5xl font-medium tracking-tight sm:text-7xl">
+				On Your Phone
+			</h2>
+			<p use:reveal class="mt-4 max-w-xl text-sm leading-6 text-muted-foreground">
+				A browser cannot open the camera’s Wi-Fi connection. The native app can: it talks to the
+				camera directly, with no computer in between, and your photos stay on the phone.
+			</p>
+			<div class="mt-10 grid gap-5 sm:grid-cols-2">
+				{#each apps as a, i (a.name)}
+					<article
+						use:reveal={i}
+						class="flex flex-col rounded-2xl border border-border bg-card p-6"
+					>
+						<div class="flex items-center gap-3">
+							<Smartphone class="size-5 text-primary" aria-hidden="true" />
+							<h3 class="font-display text-xl font-medium">{a.name}</h3>
+							<FeatureLabel kind={a.label} class="ml-auto" />
+						</div>
+						<p class="mt-3 text-sm text-muted-foreground">{a.body}</p>
+						<a
+							href={a.href}
+							rel="external noopener"
+							target="_blank"
+							class="mt-auto inline-flex min-h-11 items-center gap-1 pt-4 text-sm font-medium underline-offset-4 hover:underline"
+						>
+							{a.link}
+							<ArrowUpRight class="size-3.5" />
+						</a>
+					</article>
+				{/each}
+			</div>
 		</section>
 
 		<!-- Full-bleed banner with the interface preview -->
